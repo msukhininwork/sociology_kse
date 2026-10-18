@@ -1,0 +1,7 @@
+*.sav
+*.pkl
+*.zip
+__pycache__/
+.DS_Store
+*.pyc
+results_raw.json

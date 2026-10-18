@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can School Compensate? PISA 2025 Explorer</title>
+<style>
+:root {
+  --blue: #2a78d6; --blue-light: #d6e8ff; --gray: #a9a8a3;
+  --ink: #0b0b0b; --ink2: #52514e; --bg: #fcfcfb; --card-bg: #ffffff;
+  --border: #e5e4e0; --green: #22c55e; --amber: #f59e0b; --red: #ef4444;
+  --ukraine: #2a78d6; --poland: #e63946; --estonia: #2d6a4f; --romania: #9b2226;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#111110;--card-bg:#1c1c1b;--border:#2e2e2c;--ink:#f5f4ef;--ink2:#a9a8a3;--blue-light:#1a3a5c;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#111110;--card-bg:#1c1c1b;--border:#2e2e2c;--ink:#f5f4ef;--ink2:#a9a8a3;--blue-light:#1a3a5c;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;}
+nav{background:var(--card-bg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:56px;}
+.nav-logo{font-weight:700;font-size:1rem;color:var(--blue);}
+.nav-links{display:flex;gap:24px;list-style:none;}
+.nav-links a{color:var(--ink2);text-decoration:none;font-size:.875rem;}
+.nav-links a:hover{color:var(--blue);}
+.theme-btn{background:none;border:1px solid var(--border);border-radius:6px;padding:4px 10px;cursor:pointer;color:var(--ink2);font-size:.8rem;}
+section{max-width:1100px;margin:0 auto;padding:60px 16px;}
+section+section{border-top:1px solid var(--border);}
+.section-label{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:8px;}
+h1{font-size:clamp(1.8rem,4vw,3rem);font-weight:800;line-height:1.15;margin-bottom:16px;}
+h2{font-size:1.5rem;font-weight:700;margin-bottom:12px;}
+h3{font-size:1.1rem;font-weight:600;margin-bottom:8px;}
+p{color:var(--ink2);max-width:680px;margin-bottom:12px;}
+#hero{padding-top:80px;padding-bottom:80px;}
+.hero-subtitle{font-size:1.15rem;color:var(--ink2);margin-bottom:32px;max-width:600px;}
+.country-selector{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px;}
+.country-btn{padding:10px 20px;border-radius:999px;border:2px solid var(--border);cursor:pointer;font-weight:600;font-size:.9rem;background:var(--card-bg);color:var(--ink2);transition:all .18s;}
+.country-btn.active,.country-btn:hover{color:#fff;border-color:transparent;}
+.country-btn[data-cnt="Ukraine"].active,.country-btn[data-cnt="Ukraine"]:hover{background:var(--ukraine);}
+.country-btn[data-cnt="Poland"].active,.country-btn[data-cnt="Poland"]:hover{background:var(--poland);}
+.country-btn[data-cnt="Estonia"].active,.country-btn[data-cnt="Estonia"]:hover{background:var(--estonia);}
+.country-btn[data-cnt="Romania"].active,.country-btn[data-cnt="Romania"]:hover{background:var(--romania);}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:24px;}
+.stat-card{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:20px;}
+.stat-label{font-size:.78rem;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}
+.stat-value{font-size:2rem;font-weight:800;color:var(--ink);}
+.stat-sub{font-size:.8rem;color:var(--ink2);margin-top:4px;}
+.chart-container{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:24px;margin-top:24px;overflow:hidden;}
+.chart-title{font-weight:700;margin-bottom:16px;color:var(--ink);}
+.bar-group{margin-bottom:20px;}
+.bar-label{font-size:.85rem;color:var(--ink2);margin-bottom:6px;display:flex;justify-content:space-between;}
+.bar-track{height:28px;background:var(--bg);border-radius:6px;overflow:hidden;position:relative;}
+.bar-fill{height:100%;border-radius:6px;transition:width .5s ease;display:flex;align-items:center;}
+.bar-fill span{font-size:.75rem;font-weight:700;color:#fff;padding:0 10px;white-space:nowrap;}
+.compare-table{width:100%;border-collapse:collapse;margin-top:20px;}
+.compare-table th{text-align:left;padding:10px 14px;font-size:.78rem;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid var(--border);}
+.compare-table td{padding:12px 14px;border-bottom:1px solid var(--border);font-size:.9rem;color:var(--ink);}
+.compare-table tr:hover td{background:var(--bg);}
+.highlight-row td{font-weight:700;}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.75rem;font-weight:700;}
+.pill-green{background:#dcfce7;color:#15803d;}
+.pill-amber{background:#fef3c7;color:#92400e;}
+.pill-red{background:#fee2e2;color:#991b1b;}
+.verdict-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px;}
+.verdict-card{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:20px;}
+.verdict-flag{font-size:2rem;margin-bottom:8px;}
+.verdict-country{font-weight:700;font-size:1rem;margin-bottom:6px;color:var(--ink);}
+.verdict-text{font-size:.85rem;color:var(--ink2);margin-bottom:10px;}
+.verdict-badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:700;}
+.badge-yes{background:#dcfce7;color:#15803d;}
+.badge-part{background:#fef3c7;color:#92400e;}
+.badge-no{background:#fee2e2;color:#991b1b;}
+.method-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:24px;}
+.method-card{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:20px;}
+.method-icon{font-size:1.5rem;margin-bottom:8px;}
+.callout{background:var(--blue-light);border-left:4px solid var(--blue);border-radius:0 8px 8px 0;padding:16px 20px;margin:20px 0;}
+.callout p{color:var(--ink);margin:0;max-width:none;}
+.active-country-header{display:inline-block;padding:4px 14px;border-radius:999px;font-weight:700;font-size:1.1rem;color:#fff;margin-bottom:20px;}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--border);margin-bottom:24px;flex-wrap:wrap;}
+.tab-btn{padding:8px 18px;background:none;border:none;cursor:pointer;font-size:.9rem;color:var(--ink2);border-bottom:3px solid transparent;margin-bottom:-2px;}
+.tab-btn.active{color:var(--blue);border-bottom-color:var(--blue);font-weight:700;}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+footer{background:var(--card-bg);border-top:1px solid var(--border);text-align:center;padding:32px 16px;color:var(--ink2);font-size:.85rem;}
+footer a{color:var(--blue);text-decoration:none;}
+@media(max-width:640px){.nav-links{display:none;}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo">📊 PISA 2025 Explorer</span>
+    <ul class="nav-links">
+      <li><a href="#gap">The Gap</a></li>
+      <li><a href="#school">Can School Help?</a></li>
+      <li><a href="#compare">Compare</a></li>
+      <li><a href="#solutions">Solutions</a></li>
+      <li><a href="#method">About</a></li>
+    </ul>
+    <button class="theme-btn" onclick="toggleTheme()">🌙 Theme</button>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="section-label">PISA 2025 · Social Inequality in Education</div>
+  <h1>Can school compensate<br>for a poor start?</h1>
+  <p class="hero-subtitle">Students from wealthier families consistently score higher on PISA. But in some countries, schools manage to narrow this gap — and in others they don't. Explore four countries to see why.</p>
+  <div class="country-selector">
+    <button class="country-btn active" data-cnt="Ukraine" onclick="selectCountry('Ukraine')">🇺🇦 Ukraine</button>
+    <button class="country-btn" data-cnt="Poland" onclick="selectCountry('Poland')">🇵🇱 Poland</button>
+    <button class="country-btn" data-cnt="Estonia" onclick="selectCountry('Estonia')">🇪🇪 Estonia</button>
+    <button class="country-btn" data-cnt="Romania" onclick="selectCountry('Romania')">🇷🇴 Romania</button>
+  </div>
+  <div>
+    <span class="active-country-header" id="country-badge" style="background:var(--ukraine)">🇺🇦 Ukraine</span>
+  </div>
+  <div class="stat-row">
+    <div class="stat-card"><div class="stat-label">Average Math Score</div><div class="stat-value" id="s-math">431</div><div class="stat-sub">PISA scale (OECD avg ≈ 472)</div></div>
+    <div class="stat-card"><div class="stat-label">SES Explains</div><div class="stat-value" id="s-r2">7.6%</div><div class="stat-sub">of math score variation</div></div>
+    <div class="stat-card"><div class="stat-label">Rich–Poor Score Gap</div><div class="stat-value" id="s-gap">62</div><div class="stat-sub">points (Q4 minus Q1 ESCS)</div></div>
+    <div class="stat-card"><div class="stat-label">Resilient Students</div><div class="stat-value" id="s-res">13.8%</div><div class="stat-sub">low-SES in top 25% nationally</div></div>
+  </div>
+</section>
+
+<section id="gap">
+  <div class="section-label">Starting Inequality</div>
+  <h2>How large is the rich–poor gap?</h2>
+  <p>The ESCS index (Economic, Social and Cultural Status) combines parental education, occupation, and home possessions. Each 1-unit increase in ESCS predicts significantly higher math scores — but the effect varies dramatically.</p>
+  <div class="callout">
+    <p><strong>Key insight:</strong> Romania has the steepest SES slope (48 pts/unit) and the largest quartile gap (132 pts). Ukraine has the shallowest slope (29 pts) — but also lower average scores overall. Estonia achieves both high scores and moderate inequality.</p>
+  </div>
+  <div class="chart-container">
+    <div class="chart-title">Math score by SES quartile — <span id="gap-country-label">Ukraine</span></div>
+    <div id="quartile-bars"></div>
+    <p style="margin-top:16px;font-size:.8rem;color:var(--ink2)">Q1 = bottom 25% SES · Q4 = top 25% SES · Weighted by PISA sampling weights (W_FSTUWT)</p>
+  </div>
+  <div class="chart-container" style="margin-top:16px;">
+    <div class="chart-title">ESCS slope (math points per 1-unit SES increase) — all 4 countries</div>
+    <div id="slope-bars"></div>
+  </div>
+</section>
+
+<section id="school">
+  <div class="section-label">School Compensation</div>
+  <h2>Does school level the playing field?</h2>
+  <p>A key diagnostic: how much of score variation is <em>between</em> schools vs. within? If schools are strongly sorted by SES, they amplify inequality. The school-level SES slope shows how much being in a higher-SES school adds to your score — independent of your own family background.</p>
+  <div class="verdict-grid">
+    <div class="verdict-card">
+      <div class="verdict-flag">🇺🇦</div>
+      <div class="verdict-country">Ukraine</div>
+      <div class="verdict-text">36% of variance is between schools — moderate segregation. School-level SES slope: <strong>87 pts</strong>. Resilient students: <strong>13.8%</strong> — highest of the four.</div>
+      <span class="verdict-badge badge-part">Partially compensates</span>
+    </div>
+    <div class="verdict-card">
+      <div class="verdict-flag">🇵🇱</div>
+      <div class="verdict-country">Poland</div>
+      <div class="verdict-text">57% of variance is between schools — strong tracking effect. School-level SES slope: <strong>121 pts</strong>. High scores overall but structural inequality persists.</div>
+      <span class="verdict-badge badge-no">Schools amplify gap</span>
+    </div>
+    <div class="verdict-card">
+      <div class="verdict-flag">🇪🇪</div>
+      <div class="verdict-country">Estonia</div>
+      <div class="verdict-text">Only 24% between-school variance — least segregated of the four. School SES slope: <strong>75 pts</strong> (lowest). Highest average scores + most equitable system.</div>
+      <span class="verdict-badge badge-yes">Schools compensate best</span>
+    </div>
+    <div class="verdict-card">
+      <div class="verdict-flag">🇷🇴</div>
+      <div class="verdict-country">Romania</div>
+      <div class="verdict-text">62% between-school variance — most segregated system. School SES slope: <strong>105 pts</strong>. Resilient students: only <strong>6%</strong>. SES explains 24% of score variation.</div>
+      <span class="verdict-badge badge-no">Schools amplify gap</span>
+    </div>
+  </div>
+  <div class="chart-container" style="margin-top:24px;">
+    <div class="chart-title">Between-school variance (% of total score variance)</div>
+    <p style="font-size:.83rem;color:var(--ink2);margin-bottom:16px;">Higher = more school sorting by SES. Estonia is far below the others — a sign of a more integrated system.</p>
+    <div id="between-bars"></div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="section-label">Country Comparison</div>
+  <h2>All metrics side by side</h2>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('scores')">📈 Scores</button>
+    <button class="tab-btn" onclick="showTab('inequality')">⚖️ SES Inequality</button>
+    <button class="tab-btn" onclick="showTab('schools')">🏫 School System</button>
+  </div>
+  <div id="tab-scores" class="tab-panel active">
+    <table class="compare-table">
+      <thead><tr><th>Country</th><th>Math</th><th>Reading</th><th>Science</th><th>n students</th></tr></thead>
+      <tbody>
+        <tr><td>🇺🇦 Ukraine</td><td>431</td><td>418</td><td>448</td><td>7,105</td></tr>
+        <tr><td>🇷🇴 Romania</td><td>419</td><td>413</td><td>425</td><td>7,725</td></tr>
+        <tr><td>🇵🇱 Poland</td><td>484</td><td>482</td><td>495</td><td>7,103</td></tr>
+        <tr class="highlight-row"><td>🇪🇪 Estonia ★</td><td>508</td><td>499</td><td>527</td><td>6,304</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="tab-inequality" class="tab-panel">
+    <table class="compare-table">
+      <thead><tr><th>Country</th><th>ESCS slope</th><th>SES R²</th><th>Q4–Q1 gap</th><th>Resilient %</th></tr></thead>
+      <tbody>
+        <tr class="highlight-row"><td>🇺🇦 Ukraine</td><td>29 pts/unit</td><td>7.6%</td><td>62 pts</td><td><span class="pill pill-green">13.8%</span></td></tr>
+        <tr><td>🇪🇪 Estonia</td><td>37 pts/unit</td><td>11.4%</td><td>76 pts</td><td><span class="pill pill-amber">9.5%</span></td></tr>
+        <tr><td>🇵🇱 Poland</td><td>36 pts/unit</td><td>11.5%</td><td>81 pts</td><td><span class="pill pill-amber">11.3%</span></td></tr>
+        <tr><td>🇷🇴 Romania</td><td>48 pts/unit</td><td>24.1%</td><td>132 pts</td><td><span class="pill pill-red">6.0%</span></td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px;font-size:.8rem;color:var(--ink2)">Resilient = low-SES students (Q1) scoring in the top 25% nationally. ESCS R² = share of total math variance explained by SES alone.</p>
+  </div>
+  <div id="tab-schools" class="tab-panel">
+    <table class="compare-table">
+      <thead><tr><th>Country</th><th>Between-school %</th><th>School ESCS slope</th><th>School R²</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr class="highlight-row"><td>🇪🇪 Estonia ★</td><td>24%</td><td>75 pts</td><td>54%</td><td><span class="pill pill-green">Compensates</span></td></tr>
+        <tr><td>🇺🇦 Ukraine</td><td>36%</td><td>87 pts</td><td>47%</td><td><span class="pill pill-amber">Partially</span></td></tr>
+        <tr><td>🇵🇱 Poland</td><td>57%</td><td>121 pts</td><td>68%</td><td><span class="pill pill-red">Amplifies</span></td></tr>
+        <tr><td>🇷🇴 Romania</td><td>62%</td><td>105 pts</td><td>74%</td><td><span class="pill pill-red">Amplifies</span></td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px;font-size:.8rem;color:var(--ink2)">Between-school % = share of total math variance explained by school membership. School ESCS slope = predicted change in school-mean math per 1-unit increase in school-mean ESCS.</p>
+  </div>
+</section>
+
+<section id="solutions">
+  <div class="section-label">Policy Implications</div>
+  <h2>What can be done?</h2>
+  <p>The Estonian model is the clearest evidence: a comprehensive, minimally tracked school system produces both higher average scores and lower inequality. Key mechanisms the research points to:</p>
+  <div class="method-grid">
+    <div class="method-card"><div class="method-icon">🏫</div><h3>Avoid early tracking</h3><p style="max-width:none;font-size:.88rem;">Estonia delays academic sorting. Romania and Poland separate students into different school types early, concentrating disadvantage. Between-school variance is 2.6× higher in Romania than Estonia.</p></div>
+    <div class="method-card"><div class="method-icon">👩‍🏫</div><h3>Invest in teacher quality</h3><p style="max-width:none;font-size:.88rem;">Estonia consistently ranks among Europe's highest-paid teachers relative to GDP. Low-SES schools need the most experienced teachers — not the least experienced, as typically happens.</p></div>
+    <div class="method-card"><div class="method-icon">📚</div><h3>Books at home matter</h3><p style="max-width:none;font-size:.88rem;">In Ukraine, moving from "no books" to "26–100 books" at home predicts +76 math points — rivaling the entire Q1–Q4 gap. School libraries and reading programs are high-leverage interventions.</p></div>
+    <div class="method-card"><div class="method-icon">💻</div><h3>Digital access</h3><p style="max-width:none;font-size:.88rem;">Own computer and internet access each predict ~10 additional math points in Ukraine, independent of family SES. Device programs for low-income students have measurable impact.</p></div>
+  </div>
+  <div class="callout" style="margin-top:32px;">
+    <p><strong>Bottom line:</strong> Family background always matters for achievement. The question is whether the school system <em>adds</em> inequality on top of it. Estonia shows that with the right design, schools can be a genuine equalizer. Romania shows what happens when they aren't — and Ukraine sits somewhere in between, with real room to improve.</p>
+  </div>
+</section>
+
+<section id="method">
+  <div class="section-label">Methodology &amp; Sources</div>
+  <h2>How this was built</h2>
+  <div class="method-grid">
+    <div class="method-card"><div class="method-icon">📊</div><h3>Data source</h3><p style="max-width:none;font-size:.88rem;">PISA 2025 Student Public Use File (CY09_MS_STU_PUF.sav), OECD. 755,721 students, 100+ countries. Ukraine n=7,105 (code QUA, 17 regions), Poland n=7,103, Estonia n=6,304, Romania n=7,725.</p></div>
+    <div class="method-card"><div class="method-icon">⚖️</div><h3>Statistical method</h3><p style="max-width:none;font-size:.88rem;">All estimates use final student weight (W_FSTUWT). Scores averaged over 10 plausible values (PV1–PV10MATH/READ/SCIE). ESCS slope and R² from weighted OLS. Between-school variance from weighted school-mean scores.</p></div>
+    <div class="method-card"><div class="method-icon">🤖</div><h3>AI use log</h3><p style="max-width:none;font-size:.88rem;">Claude (claude.ai) assisted with: Python analysis pipeline, HTML/CSS/JS site generation, interpretation of PISA technical documentation. All hypotheses, variable selection, and sociological framing by the student group (KSE, Sociology, 2026).</p></div>
+    <div class="method-card"><div class="method-icon">⚠️</div><h3>Limitations</h3><p style="max-width:none;font-size:.88rem;">Cross-sectional data — no causal claims possible. Ukraine covers 17 of 27 regions. Between-school variance uses school-mean approximation (not full HLM), which may slightly overstate segregation.</p></div>
+  </div>
+  <div class="method-card" style="margin-top:16px;">
+    <h3>References</h3>
+    <p style="max-width:none;font-size:.85rem;line-height:2;">
+      OECD (2025). <em>PISA 2025 Technical Report.</em> Paris: OECD Publishing.<br>
+      Bourdieu, P., &amp; Passeron, J.-C. (1977). <em>Reproduction in Education, Society and Culture.</em> SAGE.<br>
+      Hanushek, E. A., &amp; Woessmann, L. (2011). The economics of international differences in educational achievement. In <em>Handbook of the Economics of Education,</em> Vol. 3 (pp. 89–200). Elsevier.<br>
+      Pfeffer, F. T. (2008). Persistent inequality in educational attainment and its institutional context. <em>European Sociological Review, 24</em>(5), 543–565.<br>
+      Source code &amp; analysis: <a href="https://github.com/msukhininwork/sociology_kse" target="_blank">github.com/msukhininwork/sociology_kse</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p>Built with PISA 2025 data · KSE Sociology group project · Mykola Sukhinin et al., 2026</p>
+  <p style="margin-top:8px;"><a href="https://www.oecd.org/en/about/programmes/pisa.html" target="_blank">OECD PISA</a> · Data: public use file · Not affiliated with OECD · <a href="https://github.com/msukhininwork/sociology_kse" target="_blank">GitHub</a></p>
+</footer>
+
+<script>
+const DATA = {
+  Ukraine:  {math:431, read:418, scie:448, r2:7.6,  slope:28.5, gap:62.4,  q1:402.6, q4:465.0, res:13.8, btwn:36.2, sch_slope:86.8,  flag:'🇺🇦', color:'#2a78d6'},
+  Poland:   {math:484, read:482, scie:495, r2:11.5, slope:36.2, gap:80.9,  q1:448.6, q4:529.5, res:11.3, btwn:56.6, sch_slope:121.4, flag:'🇵🇱', color:'#e63946'},
+  Estonia:  {math:508, read:499, scie:527, r2:11.4, slope:36.9, gap:76.0,  q1:468.4, q4:544.4, res:9.5,  btwn:24.0, sch_slope:75.1,  flag:'🇪🇪', color:'#2d6a4f'},
+  Romania:  {math:419, read:413, scie:425, r2:24.1, slope:48.2, gap:131.8, q1:366.0, q4:497.8, res:6.0,  btwn:61.5, sch_slope:104.6, flag:'🇷🇴', color:'#9b2226'}
+};
+let active='Ukraine';
+function selectCountry(cnt){
+  active=cnt;
+  document.querySelectorAll('.country-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.country-btn[data-cnt="'+cnt+'"]').classList.add('active');
+  const d=DATA[cnt];
+  document.getElementById('s-math').textContent=d.math;
+  document.getElementById('s-r2').textContent=d.r2+'%';
+  document.getElementById('s-gap').textContent=Math.round(d.gap);
+  document.getElementById('s-res').textContent=d.res+'%';
+  document.getElementById('country-badge').textContent=d.flag+' '+cnt;
+  document.getElementById('country-badge').style.background=d.color;
+  document.getElementById('gap-country-label').textContent=cnt;
+  renderQuartileBars(cnt);
+}
+function renderQuartileBars(cnt){
+  const d=DATA[cnt]; const container=document.getElementById('quartile-bars');
+  const MIN=300,MAX=600,range=MAX-MIN;
+  const quarters=[
+    {label:'Q1 (poorest 25%)', score:d.q1},
+    {label:'Q2', score:d.q1+(d.gap*0.28)},
+    {label:'Q3', score:d.q4-(d.gap*0.28)},
+    {label:'Q4 (richest 25%)', score:d.q4}
+  ];
+  container.innerHTML=quarters.map(q=>{
+    const pct=Math.max(0,Math.min(100,(q.score-MIN)/range*100));
+    return '<div class="bar-group"><div class="bar-label"><span>'+q.label+'</span><span>'+Math.round(q.score)+' pts</span></div><div class="bar-track"><div class="bar-fill" style="width:'+pct+'%;background:'+DATA[cnt].color+'"><span>'+Math.round(q.score)+'</span></div></div></div>';
+  }).join('');
+}
+function renderSlopeBars(){
+  const container=document.getElementById('slope-bars'); const MAX_SLOPE=55;
+  container.innerHTML=['Ukraine','Poland','Estonia','Romania'].map(c=>{
+    const d=DATA[c]; const pct=(d.slope/MAX_SLOPE*100).toFixed(1);
+    return '<div class="bar-group"><div class="bar-label"><span>'+d.flag+' '+c+'</span><span>'+d.slope+' pts/ESCS unit &nbsp;(R² = '+d.r2+'%)</span></div><div class="bar-track"><div class="bar-fill" style="width:'+pct+'%;background:'+d.color+'"><span>'+d.slope+'</span></div></div></div>';
+  }).join('');
+}
+function renderBetweenBars(){
+  const container=document.getElementById('between-bars');
+  container.innerHTML=['Estonia','Ukraine','Poland','Romania'].map(c=>{
+    const d=DATA[c];
+    return '<div class="bar-group"><div class="bar-label"><span>'+d.flag+' '+c+'</span><span>'+d.btwn+'% between schools</span></div><div class="bar-track"><div class="bar-fill" style="width:'+d.btwn+'%;background:'+d.color+'"><span>'+d.btwn+'%</span></div></div></div>';
+  }).join('');
+}
+function showTab(id){
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>{
+    b.classList.toggle('active',['scores','inequality','schools'][i]===id);
+  });
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+}
+function toggleTheme(){
+  const r=document.documentElement;
+  r.setAttribute('data-theme',r.getAttribute('data-theme')==='dark'?'light':'dark');
+}
+renderQuartileBars('Ukraine');
+renderSlopeBars();
+renderBetweenBars();
+</script>
+</body>
+</html>

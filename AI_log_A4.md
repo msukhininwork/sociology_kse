@@ -1,4 +1,4 @@
-# AI-use log: A4 redo (PISA group project, individual redo by Mykola Sukhinin)
+# AI-use log: A4 redo (PISA, group 2)
 
 ## Tool, tier, date
 - Tool: Claude (Cowork, Claude desktop app), model Claude Opus 5.5 <!-- check the model/tier shown in your app -->
@@ -6,7 +6,7 @@
 - What the tool could do: read and edit files in my project folder, run Python on my computer, publish the site through GitHub.
 
 ## How AI was used in the group
-Only one member of our group (me) had a Claude Pro subscription. We discussed the data, the hypotheses and the interpretation together in person, and I then carried out the work with Claude: the analysis in Python, the site and its deployment. The decisions in the project were therefore collective, while the AI sessions were mine.
+We discussed the data, the hypotheses and the interpretation together. The AI sessions for the analysis in Python, the site and its deployment were run by Mykola Sukhinin.
 
 ## Prompts (verbatim)
 1. > A4 PISA group (група 2): 13,3/20 (завдання 4, подача 3, інтерпретація 3).
